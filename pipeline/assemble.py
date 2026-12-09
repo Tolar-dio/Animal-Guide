@@ -252,7 +252,7 @@ def load() -> dict:
                     d[k] = int(d[k])
             t = traits_by_key.get(row.key) or {}
             d["traits"] = t or None
-            d["distribution_text"] = dist_by_key.get(row.key)
+            d["distribution_text"] = (dist_by_key.get(row.key) or "").strip().rstrip(";").strip() or None
 
             ms = media.get(row.key, [])
             ms.sort(key=lambda m: (not m["open"], m["rank"]))
