@@ -84,6 +84,7 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "No data changes"; else
             git commit -m "Data refresh $(date -u +%F)"
+            git pull --rebase
             git push
           fi
 
