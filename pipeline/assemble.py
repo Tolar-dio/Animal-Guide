@@ -14,6 +14,7 @@ from urllib.parse import unquote
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import h3
 import pandas as pd
 
 from common import CONFIG, DATA
@@ -103,12 +104,44 @@ CLASS_INFO = {
               "release": "birds_release.json", "list": "eBird/Clements Checklist"},
     "reptiles": {"label": "Reptiles", "singular": "reptile", "iconic": "Reptilia",
                  "release": "reptiles_release.json", "list": "The Reptile Database"},
+    "amphibians": {"label": "Amphibians", "singular": "amphibian", "iconic": "Amphibia",
+                   "release": "amphibians_release.json", "list": "Catalogue of Life (ITIS)"},
 }
 RANGE_SOURCES = {
     "mdd": {"kind": "expert", "name": "Marsh et al. 2022 (MDD expert maps)", "url": "https://doi.org/10.5281/zenodo.6644198", "license": "CC BY 4.0"},
     "gard": {"kind": "expert", "name": "GARD 1.7 (Caetano et al. 2022)", "url": "https://doi.org/10.5281/zenodo.6499637", "license": "CC0"},
     "inat": {"kind": "modeled", "name": "iNaturalist Open Range Maps (Geomodel)", "url": "https://www.inaturalist.org/pages/range_maps", "license": "CC BY 4.0"},
 }
+
+
+def _drop_strays(cells):
+    """Remove tiny disconnected clusters from a modeled range.
+
+    The iNaturalist geomodel keeps a few hexagons wherever a species has been photographed
+    outside its range: pet-trade and captive animals, mostly. For amphibians, which do not
+    migrate, a cluster of 3 or fewer res-3 cells that is under 5% of the main body is noise.
+    Ranges with a main body under 10 cells are left alone (tiny endemics are real).
+    """
+    r3, r4 = cells
+    todo, seen, comps = set(r3), set(), []
+    for c in r3:
+        if c in seen:
+            continue
+        comp, stack = {c}, [c]
+        seen.add(c)
+        while stack:
+            for v in h3.grid_disk(stack.pop(), 2):
+                if v in todo and v not in seen:
+                    seen.add(v); comp.add(v); stack.append(v)
+        comps.append(comp)
+    comps.sort(key=len, reverse=True)
+    if len(comps) < 2 or len(comps[0]) < 10:
+        return cells
+    big = len(comps[0])
+    keep = set().union(*(k for k in comps if len(k) > max(3, 0.05 * big) or k is comps[0]))
+    if len(keep) == len(r3):
+        return cells
+    return [c for c in r3 if c in keep], [c for c in r4 if h3.cell_to_parent(c, 3) in keep]
 
 
 def _title_authority(a: str | None) -> str | None:
@@ -261,6 +294,8 @@ def load() -> dict:
                 cells, src = rng["inat"][d["inat_id"]], "inat"
             if cells is None and d["sciName"] in rng["inat_name"]:
                 cells, src = rng["inat_name"][d["sciName"]], "inat"
+            if cells is not None and cls == "amphibians" and src == "inat":
+                cells = _drop_strays(cells)
             d["range_withheld"] = cells is None and d["inat_id"] in rng["inat_bad"]
             d["range"] = {"r3": cells[0], "r4": cells[1], "source": src, **RANGE_SOURCES[src]} if cells else None
 

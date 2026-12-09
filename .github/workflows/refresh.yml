@@ -29,6 +29,7 @@ jobs:
       - run: python pipeline/fetch_mdd.py
       - run: python pipeline/fetch_birds.py
       - run: python pipeline/fetch_reptiles.py
+      - run: python pipeline/fetch_amphibians.py
       - run: python pipeline/fetch_wikidata.py
       - run: python pipeline/fetch_traits.py
       - name: iNaturalist modeled ranges (monthly upstream)
@@ -45,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cls: [mammals, birds, reptiles]
+        cls: [mammals, birds, reptiles, amphibians]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

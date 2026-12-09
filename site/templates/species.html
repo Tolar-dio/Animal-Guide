@@ -141,6 +141,7 @@
       {% endif %}
       {% if sp.cls == "mammals" %}<p class="src">Source: <a href="https://www.mammaldiversity.org/taxon/{{ sp.id }}">Mammal Diversity Database {{ releases.mammals.version }}</a>, CC BY 4.0.</p>
       {% elif sp.cls == "birds" %}<p class="src">Source: <a href="https://www.birds.cornell.edu/clementschecklist/">eBird/Clements Checklist {{ releases.birds.version }}</a>, CC BY 4.0.{% if sp.traits and sp.traits.tt_authority %} Author and year from TetrapodTraits.{% endif %}</p>
+      {% elif sp.cls == "amphibians" %}<p class="src">Source: <a href="https://www.catalogueoflife.org/data/taxon/{{ sp.col_id }}">Catalogue of Life {{ releases.amphibians.version }}</a> (names from ITIS), CC BY 4.0.</p>
       {% else %}<p class="src">Source: <a href="https://reptile-database.reptarium.cz/species?genus={{ sp.genus }}&species={{ sp.sciName.split(' ')[1] }}">The Reptile Database {{ releases.reptiles.version }}</a> via ChecklistBank, CC BY 4.0.</p>{% endif %}
     </section>
   </article>
@@ -181,6 +182,8 @@
         {% if sp.ebird_code %}<li><a href="https://ebird.org/species/{{ sp.ebird_code }}">eBird</a></li>
         <li><a href="https://search.macaulaylibrary.org/catalog?taxonCode={{ sp.ebird_code }}&mediaType=audio">Sounds (Macaulay)</a></li>
         <li><a href="https://xeno-canto.org/species/{{ sp.sciName | replace(' ', '-') }}">xeno-canto</a></li>{% endif %}
+        {% if sp.cls == "amphibians" %}<li><a href="https://amphibiansoftheworld.amnh.org/amphib/basic_search?basic_query={{ sp.sciName | urlencode }}">Amphibian Species of the World</a></li>
+        <li><a href="https://amphibiaweb.org/cgi/amphib_query?where-genus={{ sp.genus }}&where-species={{ sp.sciName.split(' ')[1] }}">AmphibiaWeb</a></li>{% endif %}
         {% if sp.cls == "reptiles" %}<li><a href="https://reptile-database.reptarium.cz/species?genus={{ sp.genus }}&species={{ sp.sciName.split(' ')[1] }}">Reptile Database</a></li>{% endif %}
         {% if sp.inat_id %}<li><a href="https://www.inaturalist.org/taxa/{{ sp.inat_id }}">iNaturalist</a></li>{% endif %}
         {% if sp.gbif_key_old %}<li><a href="https://www.gbif.org/species/{{ sp.gbif_key_old }}">GBIF</a></li>{% endif %}

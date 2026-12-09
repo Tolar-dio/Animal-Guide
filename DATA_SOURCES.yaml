@@ -44,8 +44,9 @@ species_lists:
     url: https://www.catalogueoflife.org/
     license: CC BY 4.0
     nc: false
-    status: planned
-    covers: reptiles (Reptile Database sector), fishes, amphibians, all invertebrates
+    status: in_use
+    covers: 8,921 amphibian species (ITIS sector of the 2026 base checklist, fetched with pipeline/fetch_amphibians.py); fishes and invertebrates still to come
+    note: Amphibian Species of the World publishes no open bulk file, and AmphibiaWeb bulk data is CC BY-NC and needs permission, so COL is the open route.
   - id: eschmeyer
     name: Eschmeyer's Catalog of Fishes
     url: https://www.calacademy.org/scientists/projects/catalog-of-fishes
@@ -81,7 +82,7 @@ ranges:
     license: CC BY 4.0
     nc: false
     status: in_use
-    covers: modeled ranges for about 7,000 birds, 3,300 reptiles and 1,700 mammals; refreshed monthly upstream
+    covers: modeled ranges for birds, reptiles, mammals and amphibians; refreshed monthly upstream
   - id: gard
     name: Global Assessment of Reptile Distributions 1.7
     doi: 10.5281/zenodo.6499637

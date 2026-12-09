@@ -5,7 +5,7 @@ Body mass and longevity are maximum reported values, so the site phrases
 them as "up to". Values the authors imputed (estimated from relatives) are
 flagged and shown as estimates. Each value keeps its source citation.
 
-Writes data/traits/<class>.parquet keyed by `key` for mammals, birds and reptiles.
+Writes data/traits/<class>.parquet keyed by `key` for mammals, birds, reptiles and amphibians.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def main() -> None:
     tt_all = tt_all.rename(columns={"Scientific.Name": "sciName"})
     keep = list(KEEP) + ["Authority", "YearOfDescription", "AssessedStatus"]
 
-    for cls, tclass in (("mammals", "Mammalia"), ("birds", "Aves"), ("reptiles", "Reptilia")):
+    for cls, tclass in (("mammals", "Mammalia"), ("birds", "Aves"), ("reptiles", "Reptilia"), ("amphibians", "Amphibia")):
         tt = tt_all[tt_all["Class"] == tclass]
         sp = pd.read_parquet(DATA / "species" / f"{cls}.parquet")
         if "key" not in sp:

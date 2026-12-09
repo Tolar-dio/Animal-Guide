@@ -28,7 +28,7 @@ from common import CACHE, DATA
 
 GARD_RECORD = "https://zenodo.org/api/records/6499637"
 INAT_BASE = "https://inaturalist-open-data.s3.amazonaws.com/geomodel/geopackages/latest"
-INAT_GROUPS = ["Mammalia", "Aves", "Reptilia"]
+INAT_GROUPS = ["Mammalia", "Aves", "Reptilia", "Amphibia"]
 
 
 def fetch(url: str, path: Path, size: int | None = None) -> None:

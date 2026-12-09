@@ -6,7 +6,7 @@
 3. For species whose curated photos are all unusable, search research-grade
    observations for CC0 / CC BY / CC BY-SA photos (one call per species).
 
-  python fetch_inat.py mammals|birds|reptiles   (default: all three)
+  python fetch_inat.py mammals|birds|reptiles|amphibians   (default: all four)
 
 Writes data/media/<class>_inat_photos.parquet (one row per candidate photo) and
 data/media/<class>_inat_taxa.parquet (key -> inat_id, observations_count, names).
@@ -29,7 +29,7 @@ API = "https://api.inaturalist.org/v1"
 TAXA_CSV = "https://inaturalist-open-data.s3.amazonaws.com/taxa.csv.gz"
 OPEN = {"cc0", "cc-by", "cc-by-sa"}
 NC = {"cc-by-nc", "cc-by-nc-sa", "cc-by-nc-nd", "cc-by-nd"}
-CLASS_TAXON = {"mammals": 40151, "birds": 3, "reptiles": 26036}  # iNat ids for Mammalia, Aves, Reptilia
+CLASS_TAXON = {"mammals": 40151, "birds": 3, "reptiles": 26036, "amphibians": 20978}  # iNat ids for Mammalia, Aves, Reptilia, Amphibia
 
 
 def fill_ids(http: Http, sp: pd.DataFrame, cls: str) -> pd.DataFrame:

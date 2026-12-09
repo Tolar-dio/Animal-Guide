@@ -9,7 +9,7 @@ Wikipedia: plain-text lead section (exintro) for each English article,
 as CC BY-SA 4.0 and link to the exact version used.
 
 Writes data/media/<class>_commons_images.parquet and data/text/<class>_wikipedia_leads.parquet.
-  python fetch_wikimedia.py mammals|birds|reptiles   (default: all three)
+  python fetch_wikimedia.py mammals|birds|reptiles|amphibians   (default: all four)
 """
 from __future__ import annotations
 
@@ -116,7 +116,7 @@ def leads(http: Http, titles: list[str]) -> list[dict]:
 
 
 def main() -> None:
-    classes = sys.argv[1:] or ["mammals", "birds", "reptiles"]
+    classes = sys.argv[1:] or ["mammals", "birds", "reptiles", "amphibians"]
     http_c = Http(min_interval=CONFIG["rate"]["commons"])
     http_w = Http(min_interval=CONFIG["rate"]["wikipedia"])
     for cls in classes:

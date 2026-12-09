@@ -1,6 +1,6 @@
 """Build the identifier crosswalk from Wikidata (CC0) for one class.
 
-  python fetch_wikidata.py mammals|birds|reptiles   (default: all three)
+  python fetch_wikidata.py mammals|birds|reptiles|amphibians   (default: all four)
 
 Matching order:
   mammals   "ASM Mammal Diversity Database ID" (P12560), then exact name (P225)
@@ -52,6 +52,7 @@ CLASSES = {
     "mammals": ("mammals.parquet", "id", "P12560"),
     "birds": ("birds.parquet", "ebird_code", "P3444"),
     "reptiles": ("reptiles.parquet", None, None),
+    "amphibians": ("amphibians.parquet", None, None),
 }
 SCORE_COLS = ["inat_id", "gbif_key_old", "iucn_id", "image", "enwiki"]
 

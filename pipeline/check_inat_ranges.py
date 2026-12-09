@@ -38,7 +38,7 @@ def covered_set(cells):
 
 def suspects(inat: pd.DataFrame, everything: bool) -> pd.DataFrame:
     rows = []
-    for cls in ["mammals", "birds", "reptiles"]:
+    for cls in ["mammals", "birds", "reptiles", "amphibians"]:
         cw = pd.read_parquet(DATA / f"crosswalk/{cls}_wikidata.parquet")[["key", "inat_id"]].dropna()
         cw["inat_id"] = cw.inat_id.astype("int64")
         tt = pd.read_parquet(DATA / f"traits/{cls}.parquet")[["key", "tt_lat", "tt_lon"]]

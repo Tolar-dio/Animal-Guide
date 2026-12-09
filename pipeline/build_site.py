@@ -70,8 +70,10 @@ ORDER_NAMES = {
     # Reptiles
     "Squamata": "Lizards and snakes", "Testudines": "Turtles and tortoises", "Crocodylia": "Crocodilians",
     "Rhynchocephalia": "Tuatara order",
+    # Amphibians
+    "Anura": "Frogs and toads", "Caudata": "Salamanders and newts", "Gymnophiona": "Caecilians",
 }
-CLASS_CODE = {"mammals": "m", "birds": "b", "reptiles": "r"}
+CLASS_CODE = {"mammals": "m", "birds": "b", "reptiles": "r", "amphibians": "a"}
 AREA_SCALE = [  # km², for "about the size of"
     (2_000, "a large city"), (4_000, "Rhode Island"), (20_000, "New Jersey"),
     (41_000, "Switzerland"), (130_000, "England"), (270_000, "Colorado"),
