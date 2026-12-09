@@ -233,6 +233,8 @@ def load() -> dict:
                            _read(DATA / "media" / f"{cls}_inat_photos.parquet"), allow_nc)
         leads = _read(DATA / "text" / f"{cls}_wikipedia_leads.parquet")
         lead_by_title = {r.enwiki: r for r in leads.itertuples()} if leads is not None else {}
+        dist = _read(DATA / "text" / f"{cls}_distribution.parquet")
+        dist_by_key = dict(zip(dist["key"], dist["distribution"])) if dist is not None else {}
         traits = _read(DATA / "traits" / f"{cls}.parquet")
         traits_by_key = {r["key"]: {k: _clean(v) for k, v in r.items()} for r in traits.to_dict("records")} if traits is not None else {}
 
@@ -250,6 +252,7 @@ def load() -> dict:
                     d[k] = int(d[k])
             t = traits_by_key.get(row.key) or {}
             d["traits"] = t or None
+            d["distribution_text"] = dist_by_key.get(row.key)
 
             ms = media.get(row.key, [])
             ms.sort(key=lambda m: (not m["open"], m["rank"]))

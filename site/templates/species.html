@@ -73,6 +73,13 @@
         {% if sp.countries_approx %}<p class="src">Derived from the hexagons above and Natural Earth borders, so countries at the edge of the range may be missing or extra.</p>{% endif %}
       </div>
       {% endif %}
+      {% if sp.distribution_text and not sp.distributionNotes %}
+      <div class="notes">
+        <h3>Distribution</h3>
+        <p>{{ sp.distribution_text }}</p>
+        <p class="src">Source: <a href="https://reptile-database.reptarium.cz/species?genus={{ sp.genus }}&species={{ sp.sciName.split(' ')[1] }}">The Reptile Database {{ releases.reptiles.version }}</a>, CC BY 4.0.</p>
+      </div>
+      {% endif %}
       {% if sp.distributionNotes %}
       <div class="notes">
         <h3>Distribution</h3>
